@@ -1524,7 +1524,7 @@ def transcribe_from_bytes(
         with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
             tmp.write(file_bytes)
             tmp_path = tmp.name
-        remote_file = client.files.upload(file=tmp_path)
+        remote_file = client.files.upload(file=tmp_path, config=types.UploadFileConfig(mime_type=mime_type))
         while getattr(remote_file.state, "name", "") == "PROCESSING":
             time.sleep(2)
             remote_file = client.files.get(name=remote_file.name)
